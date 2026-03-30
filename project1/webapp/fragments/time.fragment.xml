@@ -1,0 +1,47 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        id="dialogEmployee"
+        title="Add Employee">
+
+        <VBox
+            id="vboxEmployee"
+            class="sapUiSmallMargin">
+
+            <Label id="lblName" text="Name"/>
+            <Input id="inputName"/>
+
+            <Label id="lblRole" text="Role"/>
+            <Input id="inputRole"/>
+
+            <Label id="lblCountry" text="Country"/>
+            <Input id="inputCountry"/>
+
+            <Label id="lblPhone" text="Phone"/>
+            <Input id="inputPhone"/>
+
+            <Label id="lblEmail" text="Email"/>
+            <Input id="inputEmail"/>
+
+        </VBox>
+
+        <beginButton>
+            <Button
+                id="btnAddEmployee"
+                text="Add"
+                type="Emphasized"
+                press="onAddEmployee"/>
+        </beginButton>
+
+        <endButton>
+            <Button
+                id="btnCancelEmployee"
+                text="Cancel"
+                press="onCloseDialog"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

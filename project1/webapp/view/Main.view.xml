@@ -1,0 +1,165 @@
+<mvc:View
+    controllerName="com.nabi.project1.project1.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page
+        id="pageEmployeeOverview"
+        title="Employee Overview">
+
+        <content>
+
+            <!-- ================= TOOLBAR ================= -->
+            <Toolbar id="toolbarEmployee">
+
+                <SearchField
+                    id="_IDGenSearchField"
+                    width="20rem"
+                    placeholder="Search Employee"
+                    liveChange="onSearch"/>
+
+                <ToolbarSpacer id="spacerToolbar"/>
+
+                <Button
+                    id="btnCreateEmployee"
+                    text="Create"
+                    type="Emphasized"
+                    press="onCreate"/>
+
+                <Button
+                    id="btnUpdateEmployee"
+                    text="Update"
+                    type="Emphasized"
+                    press="onUpdate"/>
+
+                <Button
+                    id="btnComment"
+                    text="Comment"
+                    type="Emphasized"
+                    press="onExcel"/>
+
+            </Toolbar>
+
+
+            <!-- ================= EMPLOYEE TABLE ================= -->
+            <Table
+                id="tableEmployee"
+                items="{ path: '/Employees' }"
+                growing="true"
+                growingScrollToLoad="true"
+                mode="SingleSelectLeft">
+
+                <!-- ================= COLUMNS ================= -->
+
+                <columns>
+
+                    <Column id="colEmpId">
+                        <Text id="txtHdrEmpId" text="SNO"/>
+                    </Column>
+
+                    <Column id="colEmpName">
+                        <Text id="txtHdrEmpName" text="NAME"/>
+                    </Column>
+
+                    <Column id="colEmpRole">
+                        <Text id="txtHdrEmpRole" text="ROLE"/>
+                    </Column>
+
+                    <Column id="colEmpCountry">
+                        <Text id="txtHdrEmpCountry" text="COUNTRY"/>
+                    </Column>
+
+                    <Column id="colEmpPhone">
+                        <Text id="txtHdrEmpPhone" text="PHONE"/>
+                    </Column>
+
+                    <Column id="colEmpEmail">
+                        <Text id="txtHdrEmpEmail" text="EMAIL"/>
+                    </Column>
+
+                    <Column id="_IDGenColumn">
+                        <Text id="_IDGenText6" text="COMMENT"/>
+                    </Column>
+
+                    <Column id="colEmpAction">
+                        <Text id="txtHdrEmpAction" text="ACTION"/>
+                    </Column>
+
+                </columns>
+
+
+                <!-- ================= ROW ================= -->
+
+                <items>
+
+                    <ColumnListItem
+                        id="rowEmployee"
+                        type="Active">
+
+                        <cells>
+
+                            <Text
+                                id="_IDGenText"
+                                text="{EmployeeID}"/>
+
+                            <Text
+                                id="_IDGenText1"
+                                text="{= ${FirstName} + ' ' + ${LastName} }"/>
+
+                            <Text
+                                id="_IDGenText2"
+                                text="{Title}"/>
+
+                            <Text
+                                id="_IDGenText3"
+                                text="{Country}"/>
+
+                            <Text
+                                id="_IDGenText4"
+                                text="{HomePhone}"/>
+
+                            <Text
+                                id="_IDGenText5"
+                                text="{= ${FirstName} + '.' + ${LastName} + '@company.com' }"/>
+
+                             <Button id="_IDGenButton2"
+                                 icon="sap-icon://circle-task"
+                                 type="Transparent"
+                                 press="onShowComment"
+                                 visible="false"
+                                 class="commentIcon"/>
+
+
+                            <!-- ACTION -->
+
+                            <HBox
+                                id="hboxEmpAction"
+                                alignItems="Center">
+
+                                <Button
+                                    id="btnNavigateEmployee"
+                                    icon="sap-icon://slim-arrow-right"
+                                    type="Transparent"
+                                    press="onNavigate"/>
+
+                                <Button
+                                    id="btnDeleteEmployee"
+                                    icon="sap-icon://delete"
+                                    type="Transparent"
+                                    press="onDelete"/>
+
+                            </HBox>
+
+                        </cells>
+
+                    </ColumnListItem>
+
+                </items>
+
+            </Table>
+
+        </content>
+
+    </Page>
+
+</mvc:View>
